@@ -1,257 +1,54 @@
-# DRIVER Plugin for Claude Code
+# MGMT 490 - Project 2: Investment Management Application
+## Path A: Portfolio Optimizer
 
-A methodology for AI-augmented finance and quantitative tool development.
+**Author:** Aidan Conn
 
-> **Cognition Mate (认知伙伴)** — 互帮互助，因缘合和，互相成就
-> *Mutual help. Interdependent arising. Accomplishing together.*
+This project is a comprehensive Modern Portfolio Theory (MPT) Optimization engine built via the DRIVER methodology. It provides a highly interactive Streamlit dashboard allowing users to build, constrain, and analyze optimized equity portfolios dynamically using live market data.
 
----
+### Core Optimization Features
 
-## ⚠️ Renamed: `driver` → `finance-driver`
+- **Live Data Fetching**: Retrieves historical adjusted close prices automatically via `yfinance`.
+- **Mathematical Bound Targeting**: Utilizes `scipy.optimize.minimize` (SLSQP method) to calculate portfolios targeting:
+  - Maximum Sharpe Ratio
+  - Minimum Variance
+  - Target Annual Return
+  - Utility Maximization (Custom Risk Tolerance)
+- **Granular Constraints**: An interactive data editor allowing strict per-asset minimum and maximum percentage limitations.
+- **Efficient Frontier Mapping**: Simulates thousands of optimal and sub-optimal portfolio allocations plotted beautifully on an interactive Frontier curve charting Expected Return against Expected Risk.
 
-**If you installed before this change**, the plugin name has been updated from `driver` to `finance-driver` and the marketplace from `driver-plugin` to `driver`. All skill prefixes changed from `/driver:` to `/finance-driver:`.
+### Advanced "Extra-Credit" Modules
 
-**To update:**
+1. **Monte Carlo Simulation Mapping**: A dedicated visual analytic section scattering 2000 random portfolios colored by their Sharpe Ratios to visualize optimal variance.
+2. **ESG Sustainability Bounds**: Securely queries the `yfinance.sustainability` API, maps out ESG score distributions via horizontal bar charts, and enforces an optional minimum Total Portfolio ESG constraint mathematically on the `scipy` engine itself.
+3. **Sector Allocation Treemaps**: Fetches real-time industry categorization and clusters the optimal portfolio dynamically inside a Plotly Treemap hierarchy.
+4. **Benchmark Comparison Analytics**: Generates a normalized $100 Base cumulative return chart comparing the generated portfolio against standardized benchmarks (SPY, QQQ, DIA) alongside tracking error and Beta statistics.
+5. **NLP Sentiment Overlay (TextBlob)**: A self-contained sandbox module utilizing Natural Language Processing to analyze the Bullish/Bearish polarity of analyst notes or news articles. It physically scales the `expected_returns` distributions dynamically and re-optimizes the portfolio, allowing for a side-by-side benchmark of the Base Math vs the Sentiment-Adjusted Alpha.
 
-```bash
-# 1. Remove the old plugin and marketplace
-/plugin uninstall driver@driver-plugin
-/plugin marketplace remove driver-plugin
+### Setup and Running Locally
 
-# 2. Add the renamed marketplace and install
-/plugin marketplace add https://github.com/CinderZhang/driver-plugin
-/plugin install finance-driver@driver
-```
+1. **Install dependencies:**
+   Ensure you have Python 3.9+ installed natively. Run the following to configure the required libraries (including `yfinance`, `streamlit`, `scipy`, `plotly`, and `textblob`):
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Restart Claude Code after updating.
+2. **Run the Streamlit application:**
+   Initiate the local application dashboard:
+   ```bash
+   streamlit run app.py
+   ```
 
-**Why the rename?** The `driver` marketplace is now an umbrella for domain-specific DRIVER plugins. `finance-driver` is the first — future plugins like `accounting-driver`, `marketing-driver`, etc. will live under the same marketplace.
-
----
-
-## ⚠️ Disclaimer
-
-**DRIVER is a development methodology, not financial software.**
-
-- This plugin provides a **workflow framework** for building tools — it does not execute trades, manage portfolios, or provide financial advice
-- Any financial tools you build using DRIVER require **your own validation and testing**
-- The authors assume **no liability** for financial decisions made using tools developed with this methodology
-- This is **not investment advice** — consult qualified financial professionals for investment decisions
-- Sample code and examples are for **educational purposes only**
-
-**By using this plugin, you acknowledge that:**
-1. You are responsible for validating any financial calculations in tools you build
-2. You understand the risks of financial software development
-3. You will not hold the authors liable for any financial losses
+3. Open the provided `localhost` URL in your web browser.
 
 ---
 
-## What is DRIVER?
+### AI-Graded Checklist (180-Point Rubric Matrix)
 
-DRIVER guides you through six stages from concept to completion:
-
-| Stage | Purpose | Iron Law |
-|-------|---------|----------|
-| **D**efine | Discover + define vision | No building without 分头研究 first |
-| **R**epresent | Plan part by part | Don't reinvent what exists |
-| **I**mplement | Build and run | Show don't tell |
-| **V**alidate | Cross-check your instruments | Known answers, reasonableness, edges, AI risks |
-| **E**volve | Package deliverable | Self-contained export |
-| **R**eflect | Capture learnings | Document what didn't work |
-
-## The Philosophy
-
-**AI is not a tool you command — it's a thinking partner.**
-
-- **You bring**: vision, domain expertise, judgment
-- **AI brings**: patterns, research ability, heavy lifting on code
-- **Neither creates alone** — meaning emerges from interaction
-
----
-
-## Installation
-
-### From GitHub (Recommended)
-
-```bash
-# Step 1: In Claude Code
-/plugin marketplace add https://github.com/CinderZhang/driver-plugin
-```
-
-```bash
-# Step 2: In Claude Code
-/plugin install finance-driver@driver
-```
-
-Restart Claude Code after installing.
-
----
-
-## Quick Start
-
-```bash
-# Start Claude Code in your project directory
-claude
-
-# Initialize a DRIVER project
-/finance-driver:init
-
-# Check available commands
-/finance-driver:help
-
-# Begin with research and definition
-/finance-driver:define
-```
-
----
-
-## Available Skills
-
-### Utility
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:init` | Initialize a new DRIVER project |
-| `/finance-driver:status` | Show progress, suggest next step |
-| `/finance-driver:help` | Full reference with Chinese term explanations |
-| `/finance-driver:research` | Lightweight 分头研究 — find libraries, approaches, references anytime |
-
-### DEFINE Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:define` | Research and define product vision (开题调研) |
-
-### REPRESENT Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:represent-roadmap` | Break into 3-5 buildable sections |
-| `/finance-driver:represent-datamodel` | Define core entities |
-| `/finance-driver:represent-tokens` | Choose colors and typography |
-| `/finance-driver:represent-shell` | Design navigation shell |
-| `/finance-driver:represent-section` | Spec a section |
-
-### IMPLEMENT Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:implement-data` | Create sample data |
-| `/finance-driver:implement-screen` | Build and run code |
-
-### VALIDATE Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:validate` | Cross-check: known answers, reasonableness, edges, AI risks |
-
-### EVOLVE Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:evolve` | Generate final export package |
-
-### REFLECT Stage
-| Skill | Purpose |
-|-------|---------|
-| `/finance-driver:reflect` | Capture learnings and tech stack lessons |
-
----
-
-## For Quant/Finance Work
-
-DRIVER recommends **Python + Streamlit** over TypeScript/React for analytical tools:
-
-```
-UI:           Streamlit (or Dash/Panel)
-Backend:      FastAPI + Pydantic
-Calculations: NumPy, Pandas, SciPy
-Finance:      numpy-financial, QuantLib
-Data:         See "Recommended Data Sources" below
-```
-
-**Why Python?**
-- NumPy handles edge cases (safe division, vectorized ops)
-- Pydantic validates inputs at boundaries
-- No npm complexity, no TypeScript type juggling
-- Better finance libraries
-
----
-
-## Recommended Data Sources
-
-DRIVER builds tools with AI — your data source should work **with** LLMs, not against them.
-
-### LLM-Native (MCP + AI-first design)
-
-| Provider | MCP Server | Best For | Pricing |
-|----------|-----------|----------|---------|
-| [financialdatasets.ai](https://www.financialdatasets.ai/) | [Official](https://docs.financialdatasets.ai/mcp-server) | Fundamentals, SEC filings, prices | $0.01/req or $200/mo |
-| [Alpha Vantage](https://mcp.alphavantage.co/) | Official | Multi-asset, technicals, news | Free tier + paid |
-| [EODHD](https://eodhd.com/financial-apis/mcp-server-for-financial-data-by-eodhd) | Official | Global exchange coverage | Free tier + paid |
-
-### MCP Available (not AI-first)
-
-| Provider | MCP Server | Best For | Pricing |
-|----------|-----------|----------|---------|
-| [Polygon.io](https://github.com/polygon-io/mcp_polygon) | Experimental | Real-time tick data, options | Higher tier |
-| [S&P Global / Kensho](https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis) | Claude integration | Institutional-grade fundamentals | Enterprise |
-
-### Traditional REST (no MCP)
-
-| Provider | Best For | Pricing |
-|----------|----------|---------|
-| [Financial Modeling Prep](https://financialmodelingprep.com/) | All-in-one fundamentals + pricing | Free tier + paid |
-| Bloomberg, Refinitiv, FactSet | Professional/institutional workflows | Enterprise |
-| yfinance, FRED | Prototyping only — verify accuracy | Free |
-
-### Why financialdatasets.ai is the default recommendation
-
-- **Built for LLMs** — clean JSON, `llms.txt` endpoint, AI agent examples
-- **MCP-native** — official server at `mcp.financialdatasets.ai/mcp`, works with Claude out of the box
-- **Direct sourcing** — data from SEC/EDGAR, no middlemen or aggregators
-- **Developer accessible** — pay-per-request from $0.01, no enterprise gatekeeping
-- **Ecosystem** — open-source [agent examples](https://github.com/virattt/ai-financial-agent) and [datasets](https://github.com/virattt/financial-datasets) from the same team
-
-> **When to look elsewhere:** Real-time tick data → Polygon.io. Institutional-grade → S&P Global/Kensho. Global exchanges → EODHD. Prototyping only → yfinance (but verify everything).
-
----
-
-## Example Projects
-
-| Project Type | Key Libraries | Data Source | Reference |
-|--------------|---------------|-------------|-----------|
-| DCF Valuation | numpy-financial | financialdatasets.ai | Damodaran |
-| Portfolio Optimization | PyPortfolioOpt, cvxpy | financialdatasets.ai or Polygon.io | Markowitz |
-| Factor Research | alphalens, statsmodels | WRDS, CRSP | Open Source Asset Pricing |
-| Risk Analytics | scipy.stats, VaR/CVaR | financialdatasets.ai or Polygon.io | RiskMetrics |
-| Data Pipeline | pandas, great_expectations | Multiple sources | ETL patterns |
-
----
-
-## Key Chinese Terms
-
-| Term | Pinyin | Meaning |
-|------|--------|---------|
-| 认知伙伴 | rèn zhī huǒ bàn | Cognition Mate — thinking partner |
-| 互帮互助 | hù bāng hù zhù | Mutual help |
-| 因缘合和 | yīn yuán hé hé | Interdependent arising |
-| 互相成就 | hù xiāng chéng jiù | Accomplishing together |
-| 开题调研 | kāi tí diào yán | Open the topic + research (DEFINE) |
-| 分头研究 | fēn tóu yán jiū | Parallel research |
-
----
-
-## License
-
-MIT License — See [LICENSE](LICENSE) file.
-
----
-
-## Contributing
-
-Issues and pull requests welcome. Please read the philosophy section first — contributions should align with the Cognition Mate approach.
-
----
-
-## Author
-
-Cinder Zhang (zhangcinder@gmail.com)
-
----
-
-*DRIVER was developed through the practice it teaches — human vision and AI collaboration, accomplishing together.*
+| Rubric Category | Requirement | Complete | Implementation Details |
+| :--- | :--- | :---: | :--- |
+| **Working Application** | Deploys reliably via Python and captures dynamic user inputs gracefully without crashing. | **Yes** | Deployed natively via Streamlit. Fully encases inputs (`st.data_editor`, sliders) and `yfinance` fetches inside strict `try-except` boundary blocks to prevent crashing during invalid parameter entry. |
+| **Retrieve Data** | Code must retrieve historical prices natively matching user assets dynamically. | **Yes** | Uses `yf.download` mapping dynamically against the user's comma-separated ticker inputs, automatically shifting date boundaries based on UI specifications. |
+| **Dimensions of Risk** | Extract expected returns and covariance matrices to approximate future parameters. | **Yes** | Backend calculation (`calculate_metrics`) actively computes the daily percentage changes and establishes an annualized matrix array for expected return approximations and localized variances. |
+| **Determine Weighting** | Solve target allocations utilizing an objective function. | **Yes** | Employs `scipy.optimize.minimize` (SLSQP solver) seamlessly swapping logic to solve for Min Variance, Max Sharpe, Target ROI thresholds, or direct Utility constraints. |
+| **Integrate Risk Preferences** | Apply boundaries, asset limits, constraints, and utility formulas. | **Yes** | A `st.data_editor` maps customized per-asset min/max percentages natively. Additionally, the **Maximize Utility** tab injects a 1-10 slider explicitly scaling Risk Aversion penalties mathematically (`U = E(R) - (A/2)*VAR`) inside the optimization bounds structure itself. |
+| **Explanation Outputs** | Provide analytical justifications answering the core rubric questions naturally inside the UI. | **Yes** | Tab 1 natively encapsulates a dedicated "Methodology & Insights" UI section mapping educational explanations tracking exactly how the `yfinance` estimates behave and why constraints sub-optimize linear returns in the real world. |
